@@ -29,8 +29,7 @@ Models are stored in the `models/` folder:
 
 ## 3. Running the Inference
 
-There is a **bash script** (`run_inference.sh`) provided. 
-It requires **4 arguments**:
+There is the **bash script** which requires **4 arguments**:
 
 - `video_path` → Path to your input `.mp4` video  
 - `i3d_model` → Path to the I3D model file (`model_rgb.pth`)  
@@ -40,11 +39,11 @@ It requires **4 arguments**:
 **Example usage:**
 
 ```bash
-bash run_inference.sh \
-    /path/to/video.mp4 \
-    models/model_rgb.pth \
-    models/fall_best_model.pkl \
-    output/result_video.mp4
+srun python /fall_detection_inference/inference_main.py \
+    --video_path=/example_video/T1_6F_Mosque_Falling.mp4 \
+    --i3d_model=/fall_detection_inference/models/model_rgb.pth \
+    --wsad_model=/fall_detection_inference/models/fall_best_model.pkl \
+    --output_video=/fall_detection_inference/output/result_video.mp4
 ```
 
 ## 4. Output Results
